@@ -5,14 +5,16 @@ flutter analyze
 flutter test
 flutter build apk --release
 
-cp build/app/outputs/flutter-apk/invoice-easy.apk invoice-easy.apk
-gh release create v3.0.0 invoice-easy.apk 
---repo Magatijoel9620/invoiceeasy-downloads 
---title "invoice-easy v3.0.0" 
---notes "Deep Links fixed."
+# Copy and rename the generated APK
+cp build/app/outputs/flutter-apk/app-release.apk invoice-easy.apk
 
-cp build/app/outputs/flutter-apk/invoice-easy.apk invoice-easy.apk
-gh release create v4.0.0 invoice-easy.apk 
---repo Magatijoel9620/invoiceeasy-downloads 
---title "invoice-easy v4.0.0" 
---notes "UI UX Uplifts."
+# Create GitHub release
+gh release create v3.0.0 invoice-easy.apk \
+  --repo Magatijoel9620/invoiceeasy-downloads \
+  --title "InvoiceEasy v3.0.0" \
+  --notes "InvoiceEasy v3.0.0 — UI/UX uplift, responsive improvements, accessibility refinements and subscription experience enhancements."
+
+# APK only — use this if the v3.0.0 release already exists
+gh release upload v3.0.0 invoice-easy.apk \
+  --repo Magatijoel9620/invoiceeasy-downloads \
+  --clobber
